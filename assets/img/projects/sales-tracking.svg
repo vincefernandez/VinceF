@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Manrope, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171b21"/><stop offset="1" stop-color="#1c1812"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f5b544" stop-opacity=".35"/><stop offset="1" stop-color="#f5b544"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a59" stop-opacity=".3"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+    <radialGradient id="glow" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#f5b544" stop-opacity=".18"/><stop offset="1" stop-color="#f5b544" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- window -->
+  <rect x="60" y="50" width="1080" height="575" rx="18" fill="#0f1216" stroke="#ffffff" stroke-opacity=".14"/>
+  <rect x="60" y="50" width="1080" height="48" rx="18" fill="#13171c"/>
+  <rect x="60" y="80" width="1080" height="18" fill="#13171c"/>
+  <circle cx="90" cy="74" r="7" fill="#ff6159"/><circle cx="112" cy="74" r="7" fill="#ffbd2e"/><circle cx="134" cy="74" r="7" fill="#28c941"/>
+  <text x="160" y="79" fill="#9aa0a8" font-size="14" font-family="JetBrains Mono, monospace">Sales System — Dashboard</text>
+  <!-- sidebar -->
+  <rect x="60" y="98" width="200" height="527" fill="#13161b"/>
+  <g font-size="15" fill="#9aa0a8">
+    <rect x="76" y="118" width="168" height="36" rx="9" fill="#f5b544" fill-opacity=".12"/>
+    <text x="92" y="141" fill="#f5b544" font-weight="700">Dashboard</text>
+    <text x="92" y="187">Daily</text><text x="92" y="227">Closing</text><text x="92" y="267">Cash Turnover</text>
+    <text x="92" y="307">Deposit Slip</text><text x="92" y="347">Attendance</text><text x="92" y="387">Payroll</text><text x="92" y="427">Payslip</text>
+  </g>
+  <!-- KPIs -->
+  <g>
+    <rect x="290" y="122" width="250" height="96" rx="12" fill="#171b21" stroke="#ffffff" stroke-opacity=".08"/>
+    <text x="312" y="152" fill="#9aa0a8" font-size="14">Gross sales · this week</text>
+    <text x="312" y="192" fill="#eceae5" font-size="30" font-weight="700" font-family="JetBrains Mono, monospace">₱48,250</text>
+    <rect x="560" y="122" width="250" height="96" rx="12" fill="#171b21" stroke="#ffffff" stroke-opacity=".08"/>
+    <text x="582" y="152" fill="#9aa0a8" font-size="14">Net after expenses</text>
+    <text x="582" y="192" fill="#eceae5" font-size="30" font-weight="700" font-family="JetBrains Mono, monospace">₱44,910</text>
+    <rect x="830" y="122" width="280" height="96" rx="12" fill="#171b21" stroke="#ffffff" stroke-opacity=".08"/>
+    <text x="852" y="152" fill="#9aa0a8" font-size="14">Cash on hand</text>
+    <text x="852" y="192" fill="#5fd3a6" font-size="30" font-weight="700" font-family="JetBrains Mono, monospace">₱12,380</text>
+  </g>
+  <!-- chart -->
+  <rect x="290" y="240" width="520" height="280" rx="12" fill="#171b21" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="312" y="272" fill="#eceae5" font-size="15" font-weight="700">Daily sales by branch</text>
+  <g stroke="#ffffff" stroke-opacity=".06"><line x1="312" y1="320" x2="790" y2="320"/><line x1="312" y1="370" x2="790" y2="370"/><line x1="312" y1="420" x2="790" y2="420"/><line x1="312" y1="470" x2="790" y2="470"/></g>
+  <g>
+    <rect x="330" y="380" width="22" height="90" rx="4" fill="url(#a)"/><rect x="355" y="402" width="22" height="68" rx="4" fill="url(#b)"/>
+    <rect x="396" y="350" width="22" height="120" rx="4" fill="url(#a)"/><rect x="421" y="385" width="22" height="85" rx="4" fill="url(#b)"/>
+    <rect x="462" y="392" width="22" height="78" rx="4" fill="url(#a)"/><rect x="487" y="396" width="22" height="74" rx="4" fill="url(#b)"/>
+    <rect x="528" y="338" width="22" height="132" rx="4" fill="url(#a)"/><rect x="553" y="370" width="22" height="100" rx="4" fill="url(#b)"/>
+    <rect x="594" y="362" width="22" height="108" rx="4" fill="url(#a)"/><rect x="619" y="388" width="22" height="82" rx="4" fill="url(#b)"/>
+    <rect x="660" y="318" width="22" height="152" rx="4" fill="url(#a)"/><rect x="685" y="355" width="22" height="115" rx="4" fill="url(#b)"/>
+    <rect x="726" y="348" width="22" height="122" rx="4" fill="url(#a)"/><rect x="751" y="375" width="22" height="95" rx="4" fill="url(#b)"/>
+  </g>
+  <g fill="#9aa0a8" font-size="12" font-family="JetBrains Mono, monospace">
+    <text x="340" y="495">Mon</text><text x="406" y="495">Tue</text><text x="472" y="495">Wed</text><text x="538" y="495">Thu</text><text x="606" y="495">Fri</text><text x="672" y="495">Sat</text><text x="736" y="495">Sun</text>
+  </g>
+  <rect x="312" y="503" width="10" height="10" rx="2" fill="#f5b544"/><text x="328" y="512" fill="#9aa0a8" font-size="12">Branch A</text>
+  <rect x="400" y="503" width="10" height="10" rx="2" fill="#ff7a59"/><text x="416" y="512" fill="#9aa0a8" font-size="12">Branch B</text>
+  <!-- activity -->
+  <rect x="830" y="240" width="280" height="360" rx="12" fill="#171b21" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="852" y="272" fill="#eceae5" font-size="15" font-weight="700">Activity</text>
+  <g font-size="13">
+    <rect x="846" y="290" width="248" height="56" rx="9" fill="#1e232b"/>
+    <rect x="858" y="303" width="60" height="20" rx="5" fill="#5fd3a6" fill-opacity=".15"/><text x="866" y="317" fill="#5fd3a6" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">CLOSING</text>
+    <text x="858" y="338" fill="#eceae5">Branch A submitted · 9:04 PM</text>
+    <rect x="846" y="356" width="248" height="56" rx="9" fill="#1e232b"/>
+    <rect x="858" y="369" width="60" height="20" rx="5" fill="#5fd3a6" fill-opacity=".15"/><text x="866" y="383" fill="#5fd3a6" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">CLOSING</text>
+    <text x="858" y="404" fill="#eceae5">Branch B submitted · 9:11 PM</text>
+    <rect x="846" y="422" width="248" height="56" rx="9" fill="#1e232b"/>
+    <rect x="858" y="435" width="56" height="20" rx="5" fill="#f5b544" fill-opacity=".15"/><text x="866" y="449" fill="#f5b544" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">SCRIPT</text>
+    <text x="858" y="470" fill="#eceae5">QR settlement matched · 2 PM</text>
+    <rect x="846" y="488" width="248" height="56" rx="9" fill="#1e232b"/>
+    <rect x="858" y="501" width="56" height="20" rx="5" fill="#f5b544" fill-opacity=".15"/><text x="866" y="515" fill="#f5b544" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">SCRIPT</text>
+    <text x="858" y="536" fill="#eceae5">Payslips emailed to staff</text>
+  </g>
+  <text x="290" y="580" fill="#9aa0a8" font-size="12" font-family="JetBrains Mono, monospace">Illustration · sample data</text>
+</svg>

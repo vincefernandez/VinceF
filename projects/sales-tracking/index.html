@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Tracking &amp; Operations Automation — Vincent Fernandez</title>
+  <meta name="description" content="Case study: a Google Sheets, Forms and Apps Script system that runs daily sales closing, cash, deposits, attendance and payroll for a two-branch food franchise.">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="icon" href="../../assets/img/Vlogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="../../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../../assets/css/style.css" rel="stylesheet">
+  <style>
+    .cs-hero { padding: 9rem 0 4rem; position: relative; overflow: hidden; }
+    .cs-hero .hero-glow { top: -400px; }
+    .back { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .9rem; margin-bottom: 2rem; transition: color .3s, gap .3s; }
+    .back:hover { color: var(--accent); gap: .6rem; }
+    .cs-title { font-family: var(--font-display); font-size: clamp(2.3rem, 6vw, 4.4rem); letter-spacing: -.025em; max-width: 900px; margin-bottom: 1.4rem; }
+    .cs-lead { color: var(--muted); font-size: 1.15rem; max-width: 720px; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+    .meta small { display: block; font: 500 .72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .5rem; }
+    .meta span { font-size: .95rem; }
+    .cs-body h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; letter-spacing: -.015em; }
+    .cs-body p { color: var(--muted); max-width: 760px; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; counter-reset: s; }
+    .flow li { position: relative; padding: 1.4rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); counter-increment: s; }
+    .flow li::before { content: "0" counter(s); font: 500 .75rem/1 var(--font-mono); color: var(--accent); display: block; margin-bottom: .9rem; }
+    .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -.85rem; top: 50%; translate: 0 -50%; color: var(--accent); z-index: 1; }
+    .flow h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+    .flow p { font-size: .9rem; margin: 0; }
+    .tabs-table { width: 100%; border-collapse: collapse; margin-top: 1.6rem; font-size: .93rem; }
+    .tabs-table th, .tabs-table td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tabs-table th { font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+    .tabs-table td:first-child { font-family: var(--font-mono); font-size: .85rem; white-space: nowrap; color: var(--text); }
+    .tabs-table td { color: var(--muted); }
+    .tabs-table tr { transition: background .3s; }
+    .tabs-table tbody tr:hover { background: var(--surface); }
+    .scripts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 1.6rem; }
+    .script { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color .3s, transform .5s var(--ease), opacity .9s var(--ease); }
+    .script:hover { border-color: rgba(245,181,68,.45); transform: translateY(-4px); }
+    .script code { font: 500 .8rem/1 var(--font-mono); color: var(--accent); background: rgba(245,181,68,.1); padding: .35rem .55rem; border-radius: 6px; }
+    .script h3 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
+    .script p { font-size: .92rem; margin: 0; }
+    .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.6rem; }
+    .outcome { padding: 1.6rem; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface), #1a1712); }
+    .outcome i { font-size: 1.6rem; color: var(--mint); }
+    .outcome h3 { font-size: 1.05rem; margin: .8rem 0 .4rem; }
+    .outcome p { font-size: .9rem; margin: 0; }
+    .cs-shot { margin-top: 3rem; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+    .note { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+    @media (max-width: 860px) {
+      .meta, .flow, .outcomes { grid-template-columns: repeat(2, 1fr); }
+      .flow li::after { display: none; }
+      .scripts { grid-template-columns: 1fr; }
+      .tabs-table td:first-child { white-space: normal; }
+    }
+    @media (max-width: 560px) { .meta, .flow, .outcomes { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="../../" class="brand" aria-label="Back to portfolio home">
+      <img src="../../assets/img/formal.jpg" alt="" width="34" height="34">
+      <span>Vincent<b>.</b></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <a href="../../#projects" class="back reveal"><i class="bx bx-left-arrow-alt"></i> All projects</a>
+        <p class="section-label reveal">Case study</p>
+        <h1 class="cs-title reveal" style="--d:.1s">Sales Tracking &amp; Operations <span class="accent">Automation</span></h1>
+        <p class="cs-lead reveal" style="--d:.2s">How I replaced paper sales tallies at a two-branch food franchise with a Google Workspace system that staff fill in from their phones — and that does the owners' cash, deposit and payroll math automatically.</p>
+        <div class="meta reveal" style="--d:.3s">
+          <div><small>Role</small><span>Designer, builder &amp; operator</span></div>
+          <div><small>Client</small><span>Waffle Time franchise (2 branches)</span></div>
+          <div><small>Stack</small><span>Google Sheets · Forms · Apps Script · Gmail · Drive</span></div>
+          <div><small>Status</small><span>Live, used daily</span></div>
+        </div>
+        <div class="cs-shot reveal" style="--d:.4s">
+          <img src="../../assets/img/projects/sales-tracking.svg" alt="Illustration of the sales dashboard with KPI tiles, a weekly bar chart per branch and a closing log" width="1200" height="675">
+        </div>
+        <p class="note">Illustration with sample numbers — real business data is private.</p>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="section">
+        <div class="container">
+          <p class="section-label reveal">The problem</p>
+          <h2 class="reveal">Paper tallies, cash in boxes, and payroll done by hand.</h2>
+          <p class="reveal">Each branch tallied sales on paper. Cash was collected at the end of every shift, kept until the next bank deposit, and some expenses were paid out of the day's sales — with or without receipts. Working out who was on duty, what each employee was owed and whether the cash matched took hours and was easy to get wrong.</p>
+          <p class="reveal">The owners needed one place to see daily sales per branch, what cash they were holding, what had been deposited, and an accurate payroll — without asking staff to learn a complicated app.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <p class="section-label reveal">How it works</p>
+          <h2 class="reveal">From a phone form to a payslip.</h2>
+          <ol class="flow">
+            <li class="reveal"><h3>Staff submit</h3><p>Google Forms for daily closing (sales, cash, QR payments, expenses + receipt photo) and attendance (branch, duty, selfie).</p></li>
+            <li class="reveal" style="--d:.08s"><h3>Sheets organizes</h3><p>Responses land in the workbook; formulas build one closing record per branch per day.</p></li>
+            <li class="reveal" style="--d:.16s"><h3>Scripts automate</h3><p>Apps Script refreshes summaries, checks QR settlements from Gmail, files photos and sends payslips.</p></li>
+            <li class="reveal" style="--d:.24s"><h3>Owners decide</h3><p>A dashboard filtered by week or month, plus cash-on-hand, deposits and payroll ready to pay.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <p class="section-label reveal">The workbook</p>
+          <h2 class="reveal">Few tabs, each with one job.</h2>
+          <p class="reveal">I deliberately kept the system small. An earlier version had too many tabs, so I rebuilt it with fewer, clearer ones.</p>
+          <div class="reveal" style="overflow-x:auto">
+            <table class="tabs-table">
+              <thead><tr><th>Tab</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td>Closing</td><td>Daily closing responses: gross sales, cash counted, QR sales, expenses and receipts.</td></tr>
+                <tr><td>Attendance</td><td>Time-in records from the form timestamp, with duty type (opening or closing) and photo.</td></tr>
+                <tr><td>Daily</td><td>One row per business day with each branch in its own columns — adding a branch only adds columns.</td></tr>
+                <tr><td>Dashboard</td><td>Totals and trends filterable by week or month.</td></tr>
+                <tr><td>Cash / Cash_Turnover</td><td>Cash handed over by staff each day and what the owners are holding.</td></tr>
+                <tr><td>Deposit_Slip</td><td>Each bank deposit with the sales date range it covers per branch, and the balance left on hand.</td></tr>
+                <tr><td>Owner_Expenses</td><td>Expenses the owners pay from cash they hold, so cash on hand stays accurate.</td></tr>
+                <tr><td>QRPH_Maya</td><td>QR payment settlements read from email, matched against reported QR sales.</td></tr>
+                <tr><td>Payroll / Payslip</td><td>Pay per cutoff from attendance (hourly rate × duty hours, late deductions, government contributions) and a printable payslip.</td></tr>
+                <tr><td>Setup / Guide</td><td>Branches, staff, rate levels (including trainee) and a plain-language guide for users.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <p class="section-label reveal">Automations</p>
+          <h2 class="reveal">Apps Script doing the boring parts.</h2>
+          <div class="scripts">
+            <article class="script reveal"><code>UpdateAll</code><h3>One-click refresh</h3><p>Rebuilds the daily summary and dashboard from the latest form responses.</p></article>
+            <article class="script reveal" style="--d:.08s"><code>MayaQRPH</code><h3>QR settlement check</h3><p>Runs daily at 2 PM, reads the e-wallet's settlement emails in Gmail, and logs the settled amount to cross-check the QR sales staff reported (after the transaction fee).</p></article>
+            <article class="script reveal" style="--d:.16s"><code>Payslip</code><h3>Payslips by email</h3><p>Generates each employee's payslip for the cutoff and emails it from the business account.</p></article>
+            <article class="script reveal" style="--d:.24s"><code>Attendance photos</code><h3>Photo storage</h3><p>Moves attendance photos into per-branch Drive folders on a separate storage account to keep the main Drive from filling up.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <p class="section-label reveal">Design decisions</p>
+          <h2 class="reveal">Built around how the business really runs.</h2>
+          <p class="reveal"><strong style="color:var(--text)">Simple for staff.</strong> Sales and expenses go in one closing form because staff already do both together at the end of the shift.</p>
+          <p class="reveal"><strong style="color:var(--text)">Nothing gets silently overwritten.</strong> After submitting, staff file a correction with a reason; the original record is kept for the owner to see.</p>
+          <p class="reveal"><strong style="color:var(--text)">Shortages and overages stay separate.</strong> They're recorded with who was on duty, never netted against each other.</p>
+          <p class="reveal"><strong style="color:var(--text)">Fresh start.</strong> Old paper-era data wasn't imported, so the new records stay clean from day one.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <p class="section-label reveal">Outcome</p>
+          <h2 class="reveal">What changed.</h2>
+          <div class="outcomes">
+            <div class="outcome reveal"><i class="bx bx-receipt"></i><h3>No more paper tallies</h3><p>Every branch closes the day from a phone form in a couple of minutes.</p></div>
+            <div class="outcome reveal" style="--d:.08s"><i class="bx bx-wallet"></i><h3>Cash you can trace</h3><p>Every peso from closing to turnover to bank deposit is accounted for.</p></div>
+            <div class="outcome reveal" style="--d:.16s"><i class="bx bx-time-five"></i><h3>Payroll in minutes</h3><p>Attendance becomes pay and payslips without manual computation.</p></div>
+          </div>
+          <div class="featured-actions" style="margin-top:3rem">
+            <a href="https://github.com/vincefernandez/VinceF/tree/main/projects/sales-tracking" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bx bxl-github"></i> Project docs on GitHub</a>
+            <a href="../../#contact" class="btn btn-primary">Want one for your business? <i class="bx bx-right-arrow-alt"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Vincent Fernandez</span>
+      <a href="#" class="to-top" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
