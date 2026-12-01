@@ -65,7 +65,7 @@
   };
 
   /* Reveal on scroll */
-  const revealables = $$('.reveal, .mock');
+  const revealables = $$('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -128,6 +128,22 @@
       setTimeout(() => { btn.classList.remove('copied'); if (label) label.textContent = 'Copy email'; }, 2000);
     });
   });
+
+  /* Project videos: play only while on screen; respect reduced motion */
+  const vids = $$('video');
+  vids.forEach((v) => {
+    v.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
+    if (reduceMotion) v.setAttribute('controls', '');
+  });
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) en.target.play().catch(() => {});
+        else en.target.pause();
+      });
+    }, { threshold: 0.35 });
+    vids.forEach((v) => vio.observe(v));
+  }
 
   /* Footer year */
   const yr = $('#year');

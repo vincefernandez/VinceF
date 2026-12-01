@@ -2,7 +2,7 @@
 
 A back-office system for a two-branch food franchise (Waffle Time), built entirely on Google Workspace. It replaced paper sales tallies with phone-friendly Google Forms and an automated Google Sheets workbook that handles daily closing, cash turnover, bank deposits, attendance and payroll.
 
-**Case study:** https://vincefernandez.github.io/VinceF/projects/sales-tracking/
+**Case study and video:** https://vincefernandez.github.io/VinceF/projects/sales-tracking/
 
 > Business data, staff details, rates and account information are private and are not included in this repository.
 

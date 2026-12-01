@@ -7,7 +7,7 @@
   <meta name="description" content="Vincent Fernandez — IT graduate, developer and cybersecurity analyst building simple automation systems for small businesses with Google Sheets, Apps Script and the web.">
   <meta property="og:title" content="Vincent Fernandez — Developer &amp; Systems Builder">
   <meta property="og:description" content="Spreadsheet automation, web development and security analysis.">
-  <meta property="og:image" content="assets/img/projects/sales-tracking.svg">
+  <meta property="og:image" content="assets/video/sales-tracking-poster.jpg">
   <meta name="theme-color" content="#0d0f12">
   <link rel="icon" href="assets/img/Vlogo.png">
 
@@ -83,11 +83,11 @@
           <p class="section-label reveal">01 — About</p>
           <h2 class="section-title reveal">Practical, reliable, and focused on what actually helps.</h2>
           <p class="reveal">I'm an IT graduate from Quezon City University with a programming background and hands-on experience in cybersecurity, fraud review and customer support.</p>
-          <p class="reveal">Today I manage day-to-day operations for a two-branch food franchise — and I built the system that runs it: Google Forms for staff, an automated Google Sheets workbook for the owners, and Apps Script that handles payroll, payslips and payment checks.</p>
+          <p class="reveal">Today I manage day-to-day operations for a two-branch food franchise — and I built the system that runs it: Google Forms for staff, an automated Google Sheets workbook for the owners, and Apps Script that handles payroll, payslips and payment checks. At the office, I also built the walk-in and attendance board my team uses every day.</p>
           <p class="reveal">I'm flexible, punctual and self-motivated, and I work well both on a team and on my own initiative.</p>
           <div class="stats">
             <div class="stat reveal"><span class="num" data-count="2">0</span><span class="lbl">Branches running on my system</span></div>
-            <div class="stat reveal" style="--d:.1s"><span class="num" data-count="13">0</span><span class="lbl">Workbook tabs automated</span></div>
+            <div class="stat reveal" style="--d:.1s"><span class="num" data-count="2">0</span><span class="lbl">Sheets systems used daily</span></div>
             <div class="stat reveal" style="--d:.2s"><span class="num" data-count="4">0</span><span class="lbl">Apps Script automations</span></div>
           </div>
         </div>
@@ -165,31 +165,31 @@
             </div>
           </div>
 
-          <!-- Animated dashboard mockup -->
-          <div class="mock" aria-hidden="true">
-            <div class="mock-bar"><span></span><span></span><span></span><em>Dashboard · sample data</em></div>
-            <div class="mock-body">
-              <div class="mock-kpis">
-                <div><small>Gross sales</small><b>₱ <span data-count="48250">0</span></b></div>
-                <div><small>Net sales</small><b>₱ <span data-count="44910">0</span></b></div>
-                <div><small>Variance</small><b class="ok">0</b></div>
-              </div>
-              <div class="mock-chart">
-                <div class="bars">
-                  <i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:48%"></i><i style="--h:80%"></i>
-                  <i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:74%"></i>
-                </div>
-                <div class="bars b2">
-                  <i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:45%"></i><i style="--h:61%"></i>
-                  <i style="--h:50%"></i><i style="--h:70%"></i><i style="--h:58%"></i>
-                </div>
-              </div>
-              <div class="mock-legend"><span class="l1">Branch A</span><span class="l2">Branch B</span><span class="mono">Mon – Sun</span></div>
-              <div class="mock-rows">
-                <div><span class="chip done">Closing</span> Branch A submitted <em>9:04 PM</em></div>
-                <div><span class="chip done">Closing</span> Branch B submitted <em>9:11 PM</em></div>
-                <div><span class="chip auto">Script</span> QR settlement matched <em>2:00 PM</em></div>
-              </div>
+          <figure class="vid">
+            <div class="vid-bar"><span></span><span></span><span></span><em>How it works · 27s</em></div>
+            <video src="assets/video/sales-tracking.mp4" poster="assets/video/sales-tracking-poster.jpg" muted loop playsinline preload="metadata" aria-label="27-second video showing how the sales tracking system works: staff closing form, owner dashboard, cash and deposits, and payroll"></video>
+          </figure>
+        </article>
+
+        <article class="featured featured-alt reveal">
+          <figure class="vid">
+            <div class="vid-bar"><span></span><span></span><span></span><em>How it works · 24s</em></div>
+            <video src="assets/video/attendance-tracker.mp4" poster="assets/video/attendance-tracker-poster.jpg" muted loop playsinline preload="metadata" aria-label="24-second video showing how the Walk-In Board attendance tracker works: logging a shift, the live board, and the monthly roster"></video>
+          </figure>
+          <div class="featured-copy">
+            <span class="pill"><i class="bx bxs-time-five"></i> Used daily at the office</span>
+            <h3>Walk-In Board: Attendance &amp; Walk-In Tracker</h3>
+            <p>My supervisor asked for a way to see who is handling walk-in clients at the office, who is in, and who is on leave. I built it in Google Sheets with formulas only: staff log a shift once and the board, counts and monthly roster update themselves.</p>
+            <ul class="feature-list">
+              <li><i class="bx bx-check"></i> Live "on walk-in right now" tile that switches from the AM to the PM person on its own</li>
+              <li><i class="bx bx-check"></i> Today's lineup with profile photos and color-coded status</li>
+              <li><i class="bx bx-check"></i> Monthly roster that flags open slots, double bookings and holidays</li>
+              <li><i class="bx bx-check"></i> Built-in checks for wrong dates, unknown names and overbooking</li>
+            </ul>
+            <ul class="tags"><li>Google Sheets</li><li>LET / LAMBDA</li><li>FILTER</li><li>XLOOKUP</li><li>Conditional formatting</li></ul>
+            <div class="featured-actions">
+              <a href="projects/attendance-tracker/" class="btn btn-primary">Read the case study <i class="bx bx-right-arrow-alt"></i></a>
+              <a href="https://github.com/vincefernandez/VinceF/tree/main/projects/attendance-tracker" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bx bxl-github"></i> Docs</a>
             </div>
           </div>
         </article>
