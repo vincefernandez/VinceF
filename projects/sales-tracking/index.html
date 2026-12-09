@@ -88,7 +88,7 @@
         <div class="meta reveal" style="--d:.3s">
           <div><small>Role</small><span>Designer, builder &amp; operator</span></div>
           <div><small>Client</small><span>Waffle Time franchise (2 branches)</span></div>
-          <div><small>Stack</small><span>Google Sheets · Forms · Apps Script · Gmail · Drive</span></div>
+          <div><small>Stack</small><span>Google Sheets · Forms · Apps Script · Gmail · Drive · Vercel</span></div>
           <div><small>Status</small><span>Live, used daily</span></div>
         </div>
         <div class="cs-shot reveal" style="--d:.4s">
@@ -136,8 +136,10 @@
                 <tr><td>Dashboard</td><td>Totals and trends filterable by week or month.</td></tr>
                 <tr><td>Cash / Cash_Turnover</td><td>Cash handed over by staff each day and what the owners are holding.</td></tr>
                 <tr><td>Deposit_Slip</td><td>Each bank deposit with the sales date range it covers per branch, and the balance left on hand.</td></tr>
+                <tr><td>Turnover_Short</td><td>Differences between the cash staff report and the cash the owner actually counts at home.</td></tr>
                 <tr><td>Owner_Expenses</td><td>Expenses the owners pay from cash they hold, so cash on hand stays accurate.</td></tr>
-                <tr><td>QRPH_Maya</td><td>QR payment settlements read from email, matched against reported QR sales.</td></tr>
+                <tr><td>QRPH_Maya</td><td>QR payment settlements for both branches, read from the providers' emails.</td></tr>
+                <tr><td>Daily_Report</td><td>Two rows per day (one per branch) in a print-ready layout for PDF.</td></tr>
                 <tr><td>Payroll / Payslip</td><td>Pay per cutoff from attendance (hourly rate × duty hours, late deductions, government contributions) and a printable payslip.</td></tr>
                 <tr><td>Setup / Guide</td><td>Branches, staff, rate levels (including trainee) and a plain-language guide for users.</td></tr>
               </tbody>
@@ -152,14 +154,28 @@
           <h2 class="reveal">Apps Script doing the boring parts.</h2>
           <div class="scripts">
             <article class="script reveal"><code>UpdateAll</code><h3>One-click refresh</h3><p>Rebuilds the daily summary and dashboard from the latest form responses.</p></article>
-            <article class="script reveal" style="--d:.08s"><code>MayaQRPH</code><h3>QR settlement check</h3><p>Runs daily at 2 PM, reads the e-wallet's settlement emails in Gmail, and logs the settled amount to cross-check the QR sales staff reported (after the transaction fee).</p></article>
-            <article class="script reveal" style="--d:.16s"><code>Payslip</code><h3>Payslips by email</h3><p>Generates each employee's payslip for the cutoff and emails it from the business account.</p></article>
+            <article class="script reveal" style="--d:.08s"><code>MayaQRPH</code><h3>QR settlement check</h3><p>Runs daily at 2 PM and reads the settlement emails from each branch's QR payment provider in Gmail, so the owner can see what was actually paid out, including weekend sales settled on the next business day.</p></article>
+            <article class="script reveal" style="--d:.16s"><code>Payslip</code><h3>Payslips by email</h3><p>Generates each employee's payslip for the cutoff and emails it from the business account. From the owner app it's one click: preview, send a test, then send once per pay date.</p></article>
             <article class="script reveal" style="--d:.24s"><code>Attendance photos</code><h3>Photo storage</h3><p>Moves attendance photos into per-branch Drive folders on a separate storage account to keep the main Drive from filling up.</p></article>
           </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="owner-app">
+        <div class="container">
+          <p class="section-label reveal">Owner app</p>
+          <h2 class="reveal">Fergam: the spreadsheet, made simple for the owner.</h2>
+          <p class="reveal">The workbook does the work, but the owner isn't a spreadsheet person. So I built <a class="inline-link" href="https://fergam.vercel.app" target="_blank" rel="noopener">Fergam</a>, a private web app that reads the same sheet and works like a phone app.</p>
+          <div class="scripts">
+            <article class="script reveal"><code>Home</code><h3>Answers first</h3><p>Cash on hand, what to deposit next, cash still at the branches, and a short "needs checking" list.</p></article>
+            <article class="script reveal" style="--d:.08s"><code>+ Add</code><h3>Record from the phone</h3><p>Cash turnover, bank deposits and owner expenses are saved straight to the sheet.</p></article>
+            <article class="script reveal" style="--d:.16s"><code>Report · Sales · Payroll · QRPH</code><h3>Everything in one place</h3><p>A printable daily report for any date range, sales by branch, payroll per cutoff with one-click payslips, and QR settlements.</p></article>
+            <article class="script reveal" style="--d:.24s"><code>Login</code><h3>Private by design</h3><p>Email and password, then a 6-digit PIN sent by email. Small Vercel Functions check the login and talk to the sheet through Apps Script, so no business data lives in the code.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
         <div class="container">
           <p class="section-label reveal">Design decisions</p>
           <h2 class="reveal">Built around how the business really runs.</h2>
@@ -170,7 +186,7 @@
         </div>
       </section>
 
-      <section class="section section-alt">
+      <section class="section">
         <div class="container">
           <p class="section-label reveal">Outcome</p>
           <h2 class="reveal">What changed.</h2>

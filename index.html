@@ -87,7 +87,7 @@
           <p class="reveal">I'm flexible, punctual and self-motivated, and I work well both on a team and on my own initiative.</p>
           <div class="stats">
             <div class="stat reveal"><span class="num" data-count="2">0</span><span class="lbl">Branches running on my system</span></div>
-            <div class="stat reveal" style="--d:.1s"><span class="num" data-count="2">0</span><span class="lbl">Sheets systems used daily</span></div>
+            <div class="stat reveal" style="--d:.1s"><span class="num" data-count="3">0</span><span class="lbl">Systems used every day</span></div>
             <div class="stat reveal" style="--d:.2s"><span class="num" data-count="4">0</span><span class="lbl">Apps Script automations</span></div>
           </div>
         </div>
@@ -150,13 +150,14 @@
           <div class="featured-copy">
             <span class="pill"><i class="bx bxs-star"></i> Featured · Live in production</span>
             <h3>Sales Tracking &amp; Operations Automation</h3>
-            <p>A complete back-office system for a two-branch food franchise, built entirely on Google Workspace. Staff submit daily closing and attendance through Google Forms; the owners get a live dashboard, cash and deposit tracking, and payroll with payslips emailed automatically.</p>
+            <p>A complete back-office system for a two-branch food franchise, built on Google Workspace. Staff submit daily closing and attendance through Google Forms; the owners get a live dashboard, cash and deposit tracking, a printable daily report, and payroll with payslips emailed automatically. It now also powers <a href="#fergam" class="inline-link">Fergam</a>, a private owner app.</p>
             <ul class="feature-list">
               <li><i class="bx bx-check"></i> Replaced paper sales tallies with one closing record per branch per day</li>
               <li><i class="bx bx-check"></i> Dashboard filterable by week and month, with each branch in its own column</li>
               <li><i class="bx bx-check"></i> Cash turnover and deposit-slip tracking with cash-on-hand balance</li>
               <li><i class="bx bx-check"></i> Payroll from attendance, with payslips emailed to each employee</li>
-              <li><i class="bx bx-check"></i> Daily Gmail-reading script cross-checks QR payment settlements</li>
+              <li><i class="bx bx-check"></i> Daily script reads QR payment settlement emails for both branches</li>
+              <li><i class="bx bx-check"></i> Tracks short cash between what staff report and what the owner counts</li>
             </ul>
             <ul class="tags"><li>Google Sheets</li><li>Apps Script</li><li>Google Forms</li><li>Gmail API</li><li>Drive</li></ul>
             <div class="featured-actions">
@@ -171,11 +172,54 @@
           </figure>
         </article>
 
-        <article class="featured featured-alt reveal">
-          <figure class="vid">
-            <div class="vid-bar"><span></span><span></span><span></span><em>How it works · 24s</em></div>
-            <video src="assets/video/attendance-tracker.mp4" poster="assets/video/attendance-tracker-poster.jpg" muted loop playsinline preload="metadata" aria-label="24-second video showing how the Walk-In Board attendance tracker works: logging a shift, the live board, and the monthly roster"></video>
-          </figure>
+        <article class="featured featured-alt featured-blue reveal" id="fergam">
+          <div class="phone-stage" aria-hidden="true">
+            <div class="phone">
+              <div class="ph-screen">
+                <div class="ph-top"><b>Waffle Time</b><small>Updated 9:41 AM</small><span class="ph-btn">⟳</span></div>
+                <div class="ph-body">
+                  <div class="ph-card ph-hero"><small>Cash on hand</small><b>₱21,480</b><em>Received − deposited − owner expenses</em></div>
+                  <div class="ph-grid">
+                    <div class="ph-card"><small>Next to deposit</small><b>₱21,480</b></div>
+                    <div class="ph-card"><small>Still at branch</small><b>₱9,860</b></div>
+                  </div>
+                  <div class="ph-h">Needs checking</div>
+                  <div class="ph-flag"><i class="bx bx-error"></i> Branch B has no closing report yet</div>
+                  <div class="ph-h">Latest closing · Tue</div>
+                  <div class="ph-card ph-rows">
+                    <div><span>Branch A</span><span>₱6,840 · <i class="ok">exact</i></span></div>
+                    <div><span>Branch B</span><span>₱5,120 · <i class="neg">−₱20</i></span></div>
+                  </div>
+                </div>
+                <div class="ph-fab">＋ Add</div>
+                <nav class="ph-tabs"><span class="on"><i class="bx bx-home-alt"></i>Home</span><span><i class="bx bx-receipt"></i>Report</span><span><i class="bx bx-line-chart"></i>Sales</span><span><i class="bx bx-wallet"></i>Cash</span><span><i class="bx bx-group"></i>Payroll</span><span><i class="bx bx-qr"></i>QRPH</span></nav>
+              </div>
+            </div>
+            <div class="ph-float ph-pin"><i class="bx bx-lock-alt"></i><div><b>6-digit PIN</b><small>sent to the owner's email</small></div></div>
+            <div class="ph-float ph-sent"><i class="bx bx-envelope"></i><div><b>Payslips sent</b><small>once per pay date</small></div></div>
+            <p class="ph-note">Illustration · sample data</p>
+          </div>
+          <div class="featured-copy">
+            <span class="pill"><i class="bx bx-mobile-alt"></i> New · Private owner app</span>
+            <h3>Fergam: Owner Web App</h3>
+            <p>The sales system grew past what a non-technical owner wants to scroll through in a spreadsheet. So I built Fergam, a phone-friendly web app that reads the same Google Sheet and shows the owner only what matters: cash on hand, what to deposit next, what needs checking, sales, payroll and QR payments.</p>
+            <ul class="feature-list">
+              <li><i class="bx bx-check"></i> Login with email and password, then a 6-digit PIN sent by email</li>
+              <li><i class="bx bx-check"></i> Record cash turnover, bank deposits and owner expenses from the phone</li>
+              <li><i class="bx bx-check"></i> Daily closing report with print / PDF, filterable by any date range</li>
+              <li><i class="bx bx-check"></i> One-click payslip sending: preview, test, then send once per pay date</li>
+              <li><i class="bx bx-check"></i> The sheet stays the single source of truth; no business data in the code</li>
+            </ul>
+            <ul class="tags"><li>JavaScript</li><li>Vercel Functions</li><li>Apps Script API</li><li>Google Sheets</li><li>Installable web app</li></ul>
+            <div class="featured-actions">
+              <a href="https://fergam.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">Visit Fergam <i class="bx bx-link-external"></i></a>
+              <a href="projects/sales-tracking/#owner-app" class="btn btn-ghost">How it fits the system</a>
+            </div>
+            <p class="small-note"><i class="bx bx-lock-alt"></i> Login required. The app holds private business data, so the phone screen shown here is an illustration.</p>
+          </div>
+        </article>
+
+        <article class="featured featured-green reveal">
           <div class="featured-copy">
             <span class="pill"><i class="bx bxs-time-five"></i> Used daily at the office</span>
             <h3>Walk-In Board: Attendance &amp; Walk-In Tracker</h3>
@@ -192,6 +236,11 @@
               <a href="https://github.com/vincefernandez/VinceF/tree/main/projects/attendance-tracker" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bx bxl-github"></i> Docs</a>
             </div>
           </div>
+
+          <figure class="vid">
+            <div class="vid-bar"><span></span><span></span><span></span><em>How it works · 24s</em></div>
+            <video src="assets/video/attendance-tracker.mp4" poster="assets/video/attendance-tracker-poster.jpg" muted loop playsinline preload="metadata" aria-label="24-second video showing how the Walk-In Board attendance tracker works: logging a shift, the live board, and the monthly roster"></video>
+          </figure>
         </article>
 
         <div class="project-grid">
@@ -244,6 +293,7 @@
               <ul>
                 <li>Handle daily sales collection, cash turnover and bank deposits.</li>
                 <li>Designed and built the sales, attendance and payroll system staff and owners use every day.</li>
+                <li>Built Fergam, a private owner web app on Vercel that reads the same Google Sheet.</li>
               </ul>
             </li>
             <li class="reveal">

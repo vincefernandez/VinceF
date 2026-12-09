@@ -31,8 +31,10 @@ A back-office system for a two-branch food franchise (Waffle Time), built entire
 | `Dashboard` | Totals and trends filtered by week or month |
 | `Cash`, `Cash_Turnover` | Cash handed over by staff and cash held by the owners |
 | `Deposit_Slip` | Bank deposits with the sales date range covered per branch, and remaining balance |
+| `Turnover_Short` | Differences between cash staff report and cash the owner counts |
 | `Owner_Expenses` | Expenses paid from owner-held cash |
-| `QRPH_Maya` | QR payment settlements read from email, matched to reported QR sales |
+| `QRPH_Maya` | QR payment settlements for both branches, read from the providers' emails |
+| `Daily_Report` | Print-ready daily report, one row per branch per day |
 | `Payroll`, `Payslip` | Pay per cutoff (hourly rate × duty hours, late deductions, government contributions) and payslip |
 | `Setup`, `Guide` | Branches, staff, rate levels, and a user guide |
 
@@ -44,6 +46,16 @@ A back-office system for a two-branch food franchise (Waffle Time), built entire
 | `MayaQRPH` | Time-driven trigger (daily, 2 PM) that reads settlement emails in Gmail and logs the settled amount for cross-checking |
 | Payslip | Generates each employee's payslip per cutoff and emails it from the business account |
 | Attendance photos | Files attendance photos into per-branch Drive folders on a separate storage account |
+
+## Owner app: Fergam
+
+[Fergam](https://fergam.vercel.app) is a private, phone-friendly web app for the owner (login required). It reads the same Google Sheet, which stays the single source of truth.
+
+- **Home:** cash on hand, next deposit, cash still at the branches, and a "needs checking" list
+- **Add:** record cash turnover, bank deposits and owner expenses
+- **Report / Sales / Payroll / QRPH:** printable daily report, sales by branch, payroll per cutoff with one-click payslip sending, QR settlements
+- **Login:** email and password, then a 6-digit PIN sent by email
+- **Stack:** plain HTML/JS front end, Vercel Functions, and an Apps Script web app as the data API
 
 ## Design decisions
 
