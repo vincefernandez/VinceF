@@ -416,13 +416,17 @@ function writeWidget_(v) {
 function calendar_(v) {
   try {
     const props = PropertiesService.getScriptProperties(), old = JSON.parse(props.getProperty('calEvents') || '{}'), want = {};
+    const next = now_().slice(11, 13) >= '21' ? addDays_(v.today, 1) : ''; // from 9 PM, tomorrow is prepared too, so phones have it before midnight
     if (v.settings['Show in Google Calendar'] === 'Yes') {
       if (v.settings['Show total on today'] === 'Yes') want.total = { d: v.today, t: v.openCount ? peso_(v.total) + ' left to pay (' + v.openCount + ' bill' + (v.openCount > 1 ? 's' : '') + ')' : 'All bills paid' };
-      v.open.forEach((b) => { want[b.id] = { d: b.days < 0 ? v.today : b.due, t: (b.days < 0 ? 'OVERDUE ' : '') + b.bill + ' ' + peso_(b.amount) + (b.state === 'Balance' ? ' (balance)' : b.sure ? '' : ' (estimate)') }; });
+      v.open.forEach((b) => { want[b.id] = { d: b.days < 0 ? v.today : b.due, t: (b.days < 0 ? 'OVERDUE ' : '') + b.bill + ' ' + peso_(b.amount) + (b.state === 'Balance' ? ' (balance)' : b.sure ? '' : ' (estimate)') };
+        if (next && b.days <= 0) want[b.id + ':' + next] = { d: next, t: 'OVERDUE ' + b.bill + ' ' + peso_(b.amount) }; });
     }
     const c = v.card, spot = v.settings['Card so far in calendar'];
     if (v.settings['Show in Google Calendar'] === 'Yes' && c.spent > 0 && (spot === 'Today' || (spot === 'Due date' && !v.open.some((b) => b.type === 'Card' && b.due === c.due)))) {
-      want.card = { d: spot === 'Today' ? v.today : c.due, t: 'Next card bill so far ' + peso_(c.spent) + (c.alert && c.spent >= c.alert ? ' OVER ALERT' : '') + (spot === 'Today' ? ' (due ' + nice_(c.due) + ')' : '') };
+      const t = 'Next card bill so far ' + peso_(c.spent) + (c.alert && c.spent >= c.alert ? ' OVER ALERT' : '');
+      if (spot === 'Due date') want.card = { d: c.due, t: t };
+      else [v.today, next].forEach((d) => { if (d && cardDue_(d, v.settings) === c.due) want['card:' + d] = { d: d, t: t + ' (due ' + nice_(c.due) + ')' }; });
     }
     const keys = Object.keys(Object.assign({}, old, want)).filter((k) => !old[k] || !want[k] || old[k].t !== want[k].t || old[k].d !== want[k].d);
     if (!keys.length) return;
