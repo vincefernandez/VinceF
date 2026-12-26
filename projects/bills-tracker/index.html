@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bills Tracker &amp; Email Checker — Vincent Fernandez</title>
+  <meta name="description" content="Case study and tutorial: a private phone app that reads bill and payment emails, marks bills paid, and tracks due dates in Google Sheets.">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="icon" href="../../assets/img/Vlogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="../../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../../assets/css/style.css" rel="stylesheet">
+  <style>
+    .cs-hero { padding: 9rem 0 4rem; position: relative; overflow: hidden; }
+    .cs-hero .hero-glow { top: -400px; }
+    .back { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .9rem; margin-bottom: 2rem; transition: color .3s, gap .3s; }
+    .back:hover { color: var(--accent); gap: .6rem; }
+    .cs-title { font-family: var(--font-display); font-size: clamp(2.3rem, 6vw, 4.4rem); letter-spacing: -.025em; max-width: 900px; margin-bottom: 1.4rem; }
+    .cs-lead { color: var(--muted); font-size: 1.15rem; max-width: 720px; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+    .meta small { display: block; font: 500 .72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .5rem; }
+    .meta span { font-size: .95rem; }
+    .cs-body h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; letter-spacing: -.015em; }
+    .cs-body p { color: var(--muted); max-width: 760px; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; counter-reset: s; }
+    .flow li { position: relative; padding: 1.4rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); counter-increment: s; }
+    .flow li::before { content: "0" counter(s); font: 500 .75rem/1 var(--font-mono); color: var(--accent); display: block; margin-bottom: .9rem; }
+    .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -.85rem; top: 50%; translate: 0 -50%; color: var(--accent); z-index: 1; }
+    .flow h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+    .flow p { font-size: .9rem; margin: 0; }
+    .tabs-table { width: 100%; border-collapse: collapse; margin-top: 1.6rem; font-size: .93rem; }
+    .tabs-table th, .tabs-table td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tabs-table th { font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+    .tabs-table td:first-child { font-family: var(--font-mono); font-size: .85rem; white-space: nowrap; color: var(--text); }
+    .tabs-table td { color: var(--muted); }
+    .tabs-table tr { transition: background .3s; }
+    .tabs-table tbody tr:hover { background: var(--surface); }
+    .scripts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 1.6rem; }
+    .script { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color .3s, transform .5s var(--ease), opacity .9s var(--ease); }
+    .script:hover { border-color: rgba(245,181,68,.45); transform: translateY(-4px); }
+    .script code { font: 500 .8rem/1 var(--font-mono); color: var(--accent); background: rgba(245,181,68,.1); padding: .35rem .55rem; border-radius: 6px; }
+    .script h3 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
+    .script p { font-size: .92rem; margin: 0; }
+    .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.6rem; }
+    .outcome { padding: 1.6rem; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface), #1a1712); }
+    .outcome i { font-size: 1.6rem; color: var(--mint); }
+    .outcome h3 { font-size: 1.05rem; margin: .8rem 0 .4rem; }
+    .outcome p { font-size: .9rem; margin: 0; }
+    .cs-shot { margin-top: 3rem; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+    .note { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2rem; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line-2); }
+    .shots figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
+    .steps { margin-top: 2rem; counter-reset: st; max-width: 860px; }
+    .steps li { display: flex; gap: 1.2rem; padding: 1.3rem 0; border-top: 1px solid var(--line); counter-increment: st; }
+    .steps li::before { content: counter(st); flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font: 500 .95rem/1 var(--font-mono); color: var(--accent); border: 1px solid rgba(245,181,68,.4); }
+    .steps h3 { font-size: 1.05rem; margin-bottom: .35rem; }
+    .steps p { font-size: .95rem; margin: 0; }
+    .steps b { color: var(--text); font-weight: 600; }
+    @media (max-width: 860px) {
+      .shots { grid-template-columns: repeat(2, 1fr); }
+      .meta, .flow, .outcomes { grid-template-columns: repeat(2, 1fr); }
+      .flow li::after { display: none; }
+      .scripts { grid-template-columns: 1fr; }
+      .tabs-table td:first-child { white-space: normal; }
+    }
+    @media (max-width: 560px) { .meta, .flow, .outcomes { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="../../" class="brand" aria-label="Back to portfolio home">
+      <img src="../../assets/img/formal.jpg" alt="" width="34" height="34">
+      <span>Vincent<b>.</b></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <a href="../../#projects" class="back reveal"><i class="bx bx-left-arrow-alt"></i> All projects</a>
+        <p class="section-label reveal">Case study</p>
+        <h1 class="cs-title reveal" style="--d:.1s">Bills Tracker &amp; <span class="accent">Email Checker</span></h1>
+        <p class="cs-lead reveal" style="--d:.2s">A private phone app that shows what is left to pay and when. It reads bill and payment emails on its own, marks bills paid, and keeps everything in a Google Sheet.</p>
+        <div class="meta reveal" style="--d:.3s">
+          <div><small>Role</small><span>Planned, designed and built for my own household</span></div>
+          <div><small>Platform</small><span>Android and iPhone browsers, plus a calendar widget</span></div>
+          <div><small>Stack</small><span>Apps Script · Google Sheets · Gmail · Calendar · JavaScript</span></div>
+          <div><small>Status</small><span>Personal use, source available</span></div>
+        </div>
+        <div class="cs-shot reveal" style="--d:.4s">
+          <video src="../../assets/video/bills-tracker.mp4" poster="../../assets/video/bills-tracker-poster.jpg" controls muted loop playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;background:#0b0f11" aria-label="29-second walkthrough: emails turning into paid bills, the phone app, part payments, and the home screen widget"></video>
+        </div>
+        <p class="note">29-second walkthrough. Every bill and amount on this page is sample data.</p>
+      </div>
+    </section>
+
+    <div class="cs-body">
+      <section class="section">
+        <div class="container">
+          <p class="section-label reveal">The problem</p>
+          <h2 class="reveal">Every bill lives in a different app.</h2>
+          <p class="reveal">Electricity, internet, a credit card and buy-now-pay-later each have their own app, due date and email format. Some change every month, some are fixed, and some send no email at all. Checking what was paid meant opening several apps and searching the inbox.</p>
+          <p class="reveal">A normal budget sheet did not solve it, because someone still had to type everything in. The receipts were already arriving by email, so I made the system read those.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <p class="section-label reveal">How it works</p>
+          <h2 class="reveal">From receipt to paid, without typing.</h2>
+          <ol class="flow">
+            <li class="reveal"><h3>Read</h3><p>Every 30 minutes, a script checks Gmail for messages from a short list of billers. Security codes and ads are skipped.</p></li>
+            <li class="reveal" style="--d:.08s"><h3>Match</h3><p>It compares the sender, amount and date with the open bills. If the match is not clear, it asks instead of guessing.</p></li>
+            <li class="reveal" style="--d:.16s"><h3>Update</h3><p>The bill turns Paid in the Google Sheet, and the phone app shows the new total. Every change can be undone.</p></li>
+            <li class="reveal" style="--d:.24s"><h3>Remind</h3><p>Unpaid bills appear in a private calendar for the home screen widget, and a morning email lists what is due.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <p class="section-label reveal">The app</p>
+          <h2 class="reveal">Made for a quick look on a phone.</h2>
+          <div class="shots">
+            <figure class="reveal"><img src="images/home.jpg" alt="Bills screen with the total left to pay and bills grouped by due date" width="585" height="1266" loading="lazy"><figcaption>What is left to pay, grouped by due date</figcaption></figure>
+            <figure class="reveal" style="--d:.08s"><img src="images/pay.jpg" alt="Form for marking a bill paid, with a choice of payment method" width="585" height="1266" loading="lazy"><figcaption>Pay in full or in part</figcaption></figure>
+            <figure class="reveal" style="--d:.16s"><img src="images/card.jpg" alt="Credit card screen showing the current bill and the next one building up" width="585" height="1266" loading="lazy"><figcaption>The next card bill, as it builds up</figcaption></figure>
+            <figure class="reveal" style="--d:.24s"><img src="images/spl.jpg" alt="Installment screen with the amount due in each of the next six months" width="585" height="1266" loading="lazy"><figcaption>Installments, month by month</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <p class="section-label reveal">Under the hood</p>
+          <h2 class="reveal">The hard part was the rules, not the screens.</h2>
+          <div class="scripts">
+            <article class="script reveal"><code>one payment, two emails</code><h3>Counted once</h3><p>The bank and the biller often both write about the same payment. The app matches the bill, amount and date, so it is only counted one time.</p></article>
+            <article class="script reveal" style="--d:.08s"><code>part payments</code><h3>Balances that move</h3><p>If only part of a bill is paid, the balance joins the next bill instead of showing as overdue. When the new bill arrives, the two are added together.</p></article>
+            <article class="script reveal" style="--d:.16s"><code>cut-off dates</code><h3>The right month</h3><p>Card purchases and installments land in the correct bill based on cut-off and billing days. Leftover centavos go to the last installment.</p></article>
+            <article class="script reveal" style="--d:.24s"><code>exact senders</code><h3>Careful with email</h3><p>Only exact sender domains are accepted, so look-alike addresses are ignored. The app is deployed for one Google account only.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="setup">
+        <div class="container">
+          <p class="section-label reveal">Tutorial</p>
+          <h2 class="reveal">Set up your own copy.</h2>
+          <p class="reveal">You need a Google account and about 10 minutes on a computer. The included email rules cover MariBank, PLDT, Meralco and Shopee in the Philippines. Bills without email can be marked paid by hand.</p>
+          <ol class="steps">
+            <li class="reveal"><div><h3>Copy the code</h3><p>Go to <b>script.google.com</b>, create a new project, and replace the sample code with <a class="inline-link" href="https://github.com/vincefernandez/VinceF/blob/main/projects/bills-tracker/apps-script/Code.gs" target="_blank" rel="noopener">Code.gs</a>. Save.</p></div></li>
+            <li class="reveal"><div><h3>Run setup</h3><p>Choose <b>setup</b> in the function list and click <b>Run</b>. It creates the Google Sheet, example bills and timers. The log shows the link to your sheet.</p></div></li>
+            <li class="reveal"><div><h3>Approve access</h3><p>Google will say the app is not verified, because it is your own script. It asks for Gmail, Calendar and Sheets access. Read the code first if you want to see what it does with them.</p></div></li>
+            <li class="reveal"><div><h3>Deploy it privately</h3><p>Choose <b>Deploy &gt; New deployment &gt; Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Only myself</b>.</p></div></li>
+            <li class="reveal"><div><h3>Add your bills</h3><p>Edit the <b>Bill Setup</b> tab for monthly bills and loans, or tap <b>+</b> in the app.</p></div></li>
+            <li class="reveal"><div><h3>Put it on your phone</h3><p>Open the web app link and choose <b>Add to Home screen</b>. For the widget, show the <b>Bills Tracker</b> calendar in the Google Calendar app, then add its schedule widget.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <p class="section-label reveal">What I learned</p>
+          <h2 class="reveal">Real use changed the design.</h2>
+          <div class="outcomes">
+            <div class="outcome reveal"><i class="bx bx-shield-quarter"></i><h3>Setup must be hard to get wrong</h3><p>In the first install, the wrong function was run first. Now the app completes its own setup, whichever button is used.</p></div>
+            <div class="outcome reveal" style="--d:.08s"><i class="bx bx-calendar-check"></i><h3>Show only what is due</h3><p>A total on today's date looked like a bill due today, so the widget now keeps bills on their own due dates.</p></div>
+            <div class="outcome reveal" style="--d:.16s"><i class="bx bx-test-tube"></i><h3>Test the money rules</h3><p>The rules are tested without a Google account, using small stand-ins for Sheets, Gmail and Calendar.</p></div>
+          </div>
+          <div class="featured-actions" style="margin-top:3rem">
+            <a href="https://github.com/vincefernandez/VinceF/tree/main/projects/bills-tracker" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bx bxl-github"></i> Source &amp; docs on GitHub</a>
+            <a href="../../#contact" class="btn btn-primary">Need a tool like this? <i class="bx bx-right-arrow-alt"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Vincent Fernandez</span>
+      <a href="#" class="to-top" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
